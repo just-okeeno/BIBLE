@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF1A1A2E</color>
+    <color name="bg2">#FF16213E</color>
+    <color name="gold">#FFE9C46A</color>
+    <color name="text">#FFF0E9DD</color>
+    <color name="muted">#FFB8A98F</color>
+    <color name="red">#FFE76F51</color>
+    <color name="green">#FF7BC96F</color>
+    <style name="Theme.SpeakWord" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="colorPrimary">@color/gold</item>
+        <item name="colorAccent">@color/gold</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+    </style>
+</resources>
