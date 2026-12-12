@@ -1,0 +1,17 @@
+{
+  "name": "SpeakWord — Bible Read-Aloud",
+  "short_name": "SpeakWord",
+  "description": "Forces you to read the Bible out loud at the times you commit to.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

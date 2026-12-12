@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a1a2e">
+<link rel="manifest" href="manifest.json">
+<title>SpeakWord — Read the Bible Aloud</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="onboarding" class="screen">
+  <div class="onboard-card">
+    <div class="onboard-step" data-step="0">
+      <h1>📖 SpeakWord</h1>
+      <p class="tagline">A Bible habit you can't talk your way out of.</p>
+      <label class="field-label">First, what should we call you?</label>
+      <input type="text" id="obName" class="input" placeholder="Your name" maxlength="24">
+      <button class="btn primary" id="obNameNext">Continue</button>
+    </div>
+
+    <div class="onboard-step hidden" data-step="1">
+      <h2>Question 1 of 2</h2>
+      <p class="question">Are you consistent with reading the Bible?</p>
+      <button class="btn option" data-consistent="regularly">Yes, regularly</button>
+      <button class="btn option" data-consistent="sometimes">Sometimes</button>
+      <button class="btn option" data-consistent="no">Honestly, no</button>
+    </div>
+
+    <div class="onboard-step hidden" data-step="2">
+      <h2>Question 2 of 2</h2>
+      <p class="question">Do you want to get closer to God, but find yourself unable to actually do it?</p>
+      <button class="btn option" data-closer="yes">Yes, that's me</button>
+      <button class="btn option" data-closer="notsure">I'm not sure</button>
+      <button class="btn option" data-closer="no">No</button>
+    </div>
+
+    <div class="onboard-step hidden" data-step="3">
+      <h2>⚠️ Before you continue</h2>
+      <div class="warning-box">
+        <p><strong>Read this carefully.</strong></p>
+        <p>SpeakWord is designed to confront you, not comfort you. Once you set your reading times, the app will force a session on you at those times — full screen, no escape button — and it will not release you until you have either photographed the verse in a <strong>physical Bible</strong> or honestly declared you don't have one and read it aloud on screen.</p>
+        <p>Trying to close the tab mid-session triggers a confirmation. Leaving and coming back brings the session straight back to your face. Your streak, your friends, and your conscience are all watching.</p>
+        <p class="small">One honest limitation: in a browser we can nag, lock, and intercept — but only a native phone app (Android) can truly block closing or deleting. This web app is relentless inside the browser; nothing more.</p>
+      </div>
+      <label class="check"><input type="checkbox" id="obAccept"> I accept. Make it hard to quit.</label>
+      <button class="btn primary" id="obWarningNext" disabled>Continue</button>
+    </div>
+
+    <div class="onboard-step hidden" data-step="4">
+      <h2>When should the app confront you?</h2>
+      <p class="question">Set the times each day you commit to reading. The app will force a session at these times.</p>
+      <div id="obTimes" class="times"></div>
+      <div class="time-add">
+        <input type="time" id="obTimeInput" class="input time-input">
+        <button class="btn" id="obAddTime">+ Add time</button>
+      </div>
+      <label class="check"><input type="checkbox" id="obNight"> 🌙 Add a night Bible study session (9:30 PM)</label>
+      <button class="btn primary" id="obFinish">Finish setup</button>
+    </div>
+  </div>
+</div>
+
+<div id="home" class="screen hidden">
+  <main class="app">
+    <header class="header">
+      <h1>📖 SpeakWord</h1>
+      <p class="tagline" id="homeGreeting"></p>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><span id="streak">0</span><label>day streak</label></div>
+      <div class="stat"><span id="total">0</span><label>verses read</label></div>
+      <div class="stat"><span id="todayLeft">0</span><label>sessions left today</label></div>
+    </section>
+
+    <section class="next-session" id="nextSession">
+      <div class="ns-label">Next forced session</div>
+      <div class="ns-time" id="nextSessionTime">—</div>
+      <button class="btn primary" id="startNow">⚡ Start a session now</button>
+    </section>
+
+    <section class="panel">
+      <h3>👥 Friends</h3>
+      <p class="small muted">Accountability like Duolingo — but there are no courses, just the Word. Streaks are honor-based until the companion backend syncs friends for real.</p>
+      <ol id="leaderboard" class="leaderboard"></ol>
+      <div class="friend-add">
+        <input type="text" id="friendName" class="input" placeholder="Friend's name" maxlength="24">
+        <button class="btn" id="addFriend">+ Add</button>
+      </div>
+    </section>
+
+    <footer class="footer">Verses from the public domain King James Version.</footer>
+  </main>
+</div>
+
+<div id="session" class="screen hidden">
+  <main class="app session-app">
+
+    <div id="sessCapture" class="sess-step">
+      <div class="sess-badge">FORCED SESSION</div>
+      <h2>Open your physical Bible</h2>
+      <p class="sess-instr">Look up this verse, hold your Bible open to it, and take a photo as proof:</p>
+      <div class="verse-card">
+        <div class="reference" id="sessRef"></div>
+        <p class="verse" id="sessPreview"></p>
+      </div>
+      <div id="cameraArea" class="hidden">
+        <video id="camera" autoplay playsinline muted></video>
+        <div class="controls">
+          <button class="btn primary" id="snapBtn">📷 Capture</button>
+          <button class="btn" id="cancelCamBtn">Cancel</button>
+        </div>
+      </div>
+      <div id="photoPreview" class="hidden">
+        <img id="photoImg" alt="Your Bible photo">
+        <div class="controls">
+          <button class="btn primary" id="usePhotoBtn">✅ Use this photo</button>
+          <button class="btn" id="retakeBtn">↺ Retake</button>
+        </div>
+      </div>
+      <div class="controls" id="photoStartControls">
+        <button class="btn primary" id="openCamBtn">📷 Take photo of my Bible</button>
+      </div>
+      <div class="no-bible">
+        <label class="check"><input type="checkbox" id="noBibleCheck"> I don't have my physical Bible on me right now</label>
+        <button class="btn" id="readOnScreenBtn" disabled>📱 Read on screen instead</button>
+      </div>
+    </div>
+
+    <div id="sessRead" class="sess-step hidden">
+      <div class="sess-badge">READ IT ALOUD</div>
+      <h2 id="readTitle">Say it out loud</h2>
+      <div class="verse-card" id="verseCard">
+        <div class="reference" id="reference"></div>
+        <p class="verse" id="verseText"></p>
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="status" id="status"></div>
+      </div>
+      <div class="controls">
+        <button id="micBtn" class="btn primary">🎙️ Start reading</button>
+      </div>
+      <div class="fallback hidden" id="fallback">
+        <p>Speech recognition isn't available here (try Chrome or Edge).</p>
+        <button id="honorBtn" class="btn">⏱️ Start 10s read-aloud timer</button>
+      </div>
+    </div>
+
+    <div id="sessQuiz" class="sess-step hidden">
+      <div class="sess-badge">PROVE YOU READ IT</div>
+      <h2>One question about the verse</h2>
+      <p class="question" id="quizQuestion"></p>
+      <div id="quizOptions"></div>
+      <div class="status" id="quizStatus"></div>
+    </div>
+
+    <div id="sessDone" class="sess-step hidden">
+      <h2>🔥 Session complete</h2>
+      <p class="sess-instr" id="doneMsg"></p>
+      <button class="btn primary" id="doneBtn">Back home</button>
+    </div>
+
+  </main>
+</div>
+
+<div id="nag" class="hidden">
+  <div class="nag-box">
+    <h2>⚠️ You walked away mid-session</h2>
+    <p>The verse is still waiting for you. It didn't move. Neither did your commitment.</p>
+    <button class="btn primary" id="nagBack">Return to session</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

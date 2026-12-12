@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:text="📖 SpeakWord"
+            android:textColor="@color/gold"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="6dp"
+            android:text="A Bible habit you can't talk your way out of."
+            android:textColor="@color/muted"
+            android:textStyle="italic" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="What should we call you?"
+            android:textColor="@color/text" />
+
+        <EditText
+            android:id="@+id/nameInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Your name"
+            android:inputType="textPersonName"
+            android:maxLength="24"
+            android:textColor="@color/text"
+            android:textColorHint="@color/muted" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Are you consistent with reading the Bible?"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <RadioGroup
+            android:id="@+id/q1Group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <RadioButton
+                android:id="@+id/q1a"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Yes, regularly"
+                android:textColor="@color/text" />
+
+            <RadioButton
+                android:id="@+id/q1b"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sometimes"
+                android:textColor="@color/text" />
+
+            <RadioButton
+                android:id="@+id/q1c"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Honestly, no"
+                android:textColor="@color/text" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Do you want to get closer to God, but find yourself unable to actually do it?"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <RadioGroup
+            android:id="@+id/q2Group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <RadioButton
+                android:id="@+id/q2a"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Yes, that's me"
+                android:textColor="@color/text" />
+
+            <RadioButton
+                android:id="@+id/q2b"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="I'm not sure"
+                android:textColor="@color/text" />
+
+            <RadioButton
+                android:id="@+id/q2c"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="No"
+                android:textColor="@color/text" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/warning_bg"
+            android:padding="14dp"
+            android:text="⚠️ READ THIS CAREFULLY\n\nSpeakWord is designed to confront you, not comfort you. Once you set your reading time, the app will FORCE a session on you at that time — full screen, no back button — and it will not release you until you have photographed the verse in a physical Bible (or honestly declared you don't have one) and read it out loud.\n\nUninstall protection requires activating device admin — you will be asked after setup."
+            android:textColor="@color/text"
+            android:textSize="14sp" />
+
+        <CheckBox
+            android:id="@+id/acceptCheck"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="I accept. Make it hard to quit."
+            android:textColor="@color/text" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Daily reading time (the app will force a session then):"
+            android:textColor="@color/text" />
+
+        <TimePicker
+            android:id="@+id/timePicker"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:timePickerMode="spinner" />
+
+        <CheckBox
+            android:id="@+id/nightCheck"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="🌙 Also force a night study session (9:30 PM)"
+            android:textColor="@color/text" />
+
+        <Button
+            android:id="@+id/finishBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="32dp"
+            android:backgroundTint="@color/gold"
+            android:text="Finish setup"
+            android:textColor="@color/bg" />
+    </LinearLayout>
+</ScrollView>
