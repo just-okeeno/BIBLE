@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a1a2e">
+<title>Creator Hub — post everywhere, manually</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>🎬 Creator Hub</h1>
+  <nav class="tabs">
+    <button class="tab active" data-tab="posts">📝 Posts</button>
+    <button class="tab" data-tab="library">🖼️ Library</button>
+    <button class="tab" data-tab="launch">🚀 Launch</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tabPosts">
+    <div id="postList" class="view">
+      <button class="btn primary" id="newPostBtn">＋ New post</button>
+      <div id="posts"></div>
+    </div>
+    <div id="composer" class="view hidden">
+      <button class="btn back" id="backBtn">← Back</button>
+      <input type="text" id="postTitle" class="input" placeholder="Post title (internal)">
+      <textarea id="postCaption" class="input" rows="4" placeholder="Caption to copy-paste into each app"></textarea>
+      <input type="text" id="postTags" class="input" placeholder="#hashtags #go #here">
+
+      <h3>Media</h3>
+      <div id="attachedMedia"></div>
+      <div class="row">
+        <label class="btn file-btn">＋ Upload new
+          <input type="file" id="uploadInput" accept="image/*,video/*" multiple hidden>
+        </label>
+        <button class="btn" id="pickBtn">🗂️ Pick from library</button>
+      </div>
+
+      <button class="btn primary" id="saveBtn">💾 Save post</button>
+    </div>
+  </section>
+
+  <section id="tabLibrary" class="hidden">
+    <label class="btn primary file-btn">＋ Upload to library
+      <input type="file" id="libUpload" accept="image/*,video/*" multiple hidden>
+    </label>
+    <p class="hint">Everything is stored locally in your browser (IndexedDB). Nothing is uploaded anywhere.</p>
+    <div id="libraryGrid" class="grid"></div>
+  </section>
+
+  <section id="tabLaunch" class="hidden">
+    <h3>Open the composer in each app — post manually, then tick it off</h3>
+    <div id="launchers" class="launchers"></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "creator-hub-exe",
+  "version": "1.0.0",
+  "private": true,
+  "bin": "server.js",
+  "pkg": {
+    "assets": ["public/**/*"],
+    "outputPath": "dist"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "pkg . --targets node18-win-x64 --output dist/CreatorHub.exe"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "5.16.1"
+  }
+}
